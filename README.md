@@ -33,23 +33,30 @@ OSI: OS Information, a Windows operating system and hardware information tool
 
 ## User's Guide
 
-See the [User's Guide](UsersGuide.md) for downloads, runtimes, installation and usage.
+See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation and usage.
 
 
 
 ## Statistics
 
 ![VB.NET](https://img.shields.io/badge/Language-VB.NET-blue)
-![WMI](https://img.shields.io/badge/API-WMI-lightblue)
-![VS](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
+<br>
+![API](https://img.shields.io/badge/API-WMI-lightblue)
+<br>
+![IDE](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
 <br>
 ![status](https://img.shields.io/badge/status-in%20progress-orange) 
+<br>
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/RemusRigo/OSI-VB.NET/total)
 
 
 
 ## Roadmap
 
+* 2026-12-01: Add: Implement new UI instead of Themes (different colors)
+* 2026-12-01: Add: Themes (different colors)
+* 2026-12-01: Mod: Change standard display form (frmMemory as ref to update all other forms)
+* 2026-12-01: Add: Search for items in TreeView / change algorithms
 * 2026-08-18: Add: Battery info
 * 2026-08-18: Add: BaseBoard (MotherBoard) BIOS info
 * 2026-08-17: Fix: Optimize code (build TreeView nodes at OnLoad, organize forms into categories)
@@ -70,11 +77,6 @@ See the [User's Guide](UsersGuide.md) for downloads, runtimes, installation and 
 * 2025-08-17: OS Information module completed
 * 2025-03-26: Project started from scratch (old project was lost)
 * 2011-08-11: Project started from scratch (based on an old project written in Delphi in 2009)
-
-
-
-## History/Versions
-
 * 2025-03-26: OSI written in VB.NET (new start)
 * 2011-08-11: OSI written in VB.NET (new start)
 * 2009-12-07: OSI written in Delphi

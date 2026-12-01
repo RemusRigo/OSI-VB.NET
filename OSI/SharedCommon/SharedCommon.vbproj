@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+<PropertyGroup>
+   <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+   <Platforms>x64;x86</Platforms>
+   <RootNamespace>SharedCommon</RootNamespace>
+   <TargetFrameworks>net10.0-windows</TargetFrameworks>
+   <TargetFrameworks Condition="'$(BuildingInsideVisualStudio)' == 'true'">net10.0-windows</TargetFrameworks>
+   <UseWindowsForms>true</UseWindowsForms>
+</PropertyGroup>
+
+   <PropertyGroup Condition="'$(TargetFramework)' != ''">
+      <TfmName>$(TargetFramework.Replace('-windows', ''))</TfmName>
+      <OutputPath>..\..\bin\$(Configuration)\$(TfmName) $(Platform)\</OutputPath>
+      <IntermediateOutputPath>obj\$(Configuration)\$(TfmName) $(Platform)\</IntermediateOutputPath>
+   </PropertyGroup>
+
+   <PropertyGroup Condition="'$(Platform)' == 'x86' Or '$(Platform)' == 'x64'">
+      <PlatformTarget>$(Platform)</PlatformTarget>
+   </PropertyGroup>
+
+   <ItemGroup>
+      <Import Include="System.Data" />
+      <Import Include="System.Drawing" />
+      <Import Include="System.Windows.Forms" />
+   </ItemGroup>
+
+   <ItemGroup>
+      <PackageReference Include="System.Management" Version="9.0.8" />
+   </ItemGroup>
+
+</Project>

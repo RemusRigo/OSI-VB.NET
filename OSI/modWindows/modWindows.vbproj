@@ -1,14 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-   <PropertyGroup>
-      <RootNamespace>modWindows</RootNamespace>
-      <UseWindowsForms>true</UseWindowsForms>
-   </PropertyGroup>
-
 <PropertyGroup>
    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
    <Platforms>x64;x86</Platforms>
+   <RootNamespace>modWindows</RootNamespace>
+   <UseWindowsForms>true</UseWindowsForms>
    <TargetFrameworks>net10.0-windows</TargetFrameworks>
+   <TargetFrameworks Condition="'$(BuildingInsideVisualStudio)' == 'true'">net10.0-windows</TargetFrameworks>
 </PropertyGroup>
 
 <PropertyGroup Condition="'$(TargetFramework)' != ''">
@@ -25,6 +23,7 @@
       <Import Include="System.Data" />
       <Import Include="System.Drawing" />
       <Import Include="System.Windows.Forms" />
+      <Import Include="SharedCommon" />
    </ItemGroup>
 
    <ItemGroup>
@@ -33,16 +32,17 @@
 
    <ItemGroup>
      <ProjectReference Include="..\SharedInterfaces\SharedInterfaces.vbproj" />
+     <ProjectReference Include="..\SharedCommon\SharedCommon.vbproj" />
    </ItemGroup>
 
    <ItemGroup>
-     <Compile Update="frmEnvironment.vb">
+     <Compile Update="Forms\frmEnvironment.vb">
        <SubType>Form</SubType>
      </Compile>
-     <Compile Update="frmOperatingSystem.vb">
+     <Compile Update="Forms\frmOperatingSystem.vb">
        <SubType>Form</SubType>
      </Compile>
-     <Compile Update="frmUserAccount.vb">
+     <Compile Update="Forms\frmUserAccount.vb">
        <SubType>Form</SubType>
      </Compile>
    </ItemGroup>

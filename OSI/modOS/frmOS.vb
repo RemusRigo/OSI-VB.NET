@@ -19,7 +19,12 @@ Public Class frmOS
    Implements IModuleForm
    <DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
    Public Property MainForm As IMainForm Implements IModuleForm.MainForm
-   Public remoteHost, remoteUser, remotePass As String
+   <DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
+   Public Property remoteHost As String Implements IModuleForm.RemoteHost
+   <DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
+   Public Property remoteUser As String Implements IModuleForm.RemoteUser
+   <DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
+   Public Property remotePass As String Implements IModuleForm.RemotePass
 
    <SupportedOSPlatform("windows")>
    Private Sub frmOS_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -32,7 +37,7 @@ Public Class frmOS
       backgroundWorker.RunWorkerAsync()
 
       If MainForm IsNot Nothing Then
-         MainForm.SetTitle("Remus Rigo OSI: OS Info v1.1" & If(remoteHost <> "", "on " & "[" & remoteHost & "]", ""))
+         MainForm.SetTitle("Remus Rigo OSI: OS Info v1.1" & If(remoteHost <> "", " on [" & remoteHost & "]", ""))
       End If
 
    End Sub
@@ -40,22 +45,10 @@ Public Class frmOS
    <SupportedOSPlatform("windows")>
    Private Sub BackgroundWorker_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs)
       If OperatingSystem.IsWindows() Then
-         Dim myConnection As New ConnectionOptions()
-         Dim scopePath As String
          Dim items As New List(Of ListViewItem)
          Dim itemsProd As New List(Of ListViewItem)
 
-         If (remoteHost <> "" And remoteUser <> "") Then
-            myConnection.Username = remoteUser
-            myConnection.Password = remotePass
-            myConnection.Impersonation = ImpersonationLevel.Impersonate
-            myConnection.Authentication = AuthenticationLevel.PacketPrivacy
-            scopePath = $"\\{remoteHost}\root\cimv2"
-         Else
-            scopePath = "\\.\root\cimv2"
-         End If
-
-         Dim scope As New ManagementScope(scopePath, myConnection)
+         Dim scope As ManagementScope = GetWmiScope(remoteHost, remoteUser, remotePass)
 
          Try
             MainForm.ResetProgress()
@@ -1063,42 +1056,6 @@ Public Class frmOS
       lvOSProd.Items.Clear()
       lvOSProd.Items.AddRange(items.ToArray())
    End Sub
-
-   Public Function DynamicFormatBytes(ByVal lngFileSize As Long) As String
-
-      Dim x As Integer : x = 0
-      Dim Suffix As String : Suffix = ""
-      Dim Result As Single : Result = lngFileSize
-
-      Do Until Int(Result) < 1024
-         x = x + 1
-         Result = Result / 1024
-      Loop
-      Result = Math.Round(Result, 2)
-      Select Case x
-         Case 0
-            Suffix = "Bytes"
-         Case 1 'KiloBytes
-            Suffix = "KB"
-         Case 2 'MegaBytes
-            Suffix = "MB"
-         Case 3 'GigaBytes
-            Suffix = "GB"
-         Case 4 'TeraBytes
-            Suffix = "TB"
-         Case 5 'PetaBytes
-            Suffix = "PB"
-         Case 6 'ExaBytes
-            Suffix = "EB"
-         Case 7 'ZettaBytes
-            Suffix = "ZB"
-         Case 8 'YottaBytes
-            Suffix = "YB"
-         Case Else
-            Suffix = "Too big to compute :)"
-      End Select
-      DynamicFormatBytes = Format(Result, "#,##0.00") & " " & Suffix
-   End Function
 
    Public Function ConvertToDate(wmiDate As Object) As String
       If wmiDate IsNot Nothing Then

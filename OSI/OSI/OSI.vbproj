@@ -1,29 +1,27 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-     <ApplicationIcon>Res\Windows 64x64.ico</ApplicationIcon>
-     <Authors>Remus Rigo</Authors>
-     <AssemblyName>OSI</AssemblyName>
-     <AssemblyVersion>1.0.1.0</AssemblyVersion>
-     <Copyright>© 2025 Remus Rigo</Copyright>
-     <Description>OS Information</Description>
-     <FileVersion>1.0.1.0</FileVersion>
-     <GenerateDocumentationFile>False</GenerateDocumentationFile>
-     <MyType>WindowsForms</MyType>
-     <NeutralLanguage>en</NeutralLanguage>
-     <OriginalFilename>OSI.exe</OriginalFilename>
-     <OutputType>WinExe</OutputType>
-     <Product>OSI</Product>
-     <StartupObject>OSI.My.MyApplication</StartupObject>
-     <UseWindowsForms>true</UseWindowsForms>
-     <SolutionDir Condition=" '$(SolutionDir)' == '' ">..\..\</SolutionDir>
+<PropertyGroup>
+   <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+   <ApplicationIcon>Res\OSI.ico</ApplicationIcon>
+   <Authors>Remus Rigo</Authors>
+   <AssemblyName>OSI</AssemblyName>
+   <AssemblyVersion>1.0.1.0</AssemblyVersion>
+   <Copyright>© 2025 Remus Rigo</Copyright>
+   <Description>OS Information</Description>
+   <FileVersion>1.0.1.0</FileVersion>
+   <GenerateDocumentationFile>False</GenerateDocumentationFile>
+   <MyType>WindowsForms</MyType>
+   <NeutralLanguage>en</NeutralLanguage>
+   <OriginalFilename>OSI.exe</OriginalFilename>
+   <OutputType>WinExe</OutputType>
+   <Platforms>x64;x86</Platforms>
+   <Product>OSI</Product>
+   <StartupObject>OSI.My.MyApplication</StartupObject>
+   <UseWindowsForms>true</UseWindowsForms>
+   <SolutionDir Condition=" '$(SolutionDir)' == '' ">..\..\</SolutionDir>
+   <TargetFrameworks>net10.0-windows</TargetFrameworks>
+   <TargetFrameworks Condition="'$(BuildingInsideVisualStudio)' == 'true'">net10.0-windows</TargetFrameworks>
 </PropertyGroup>
-
-   <PropertyGroup>
-      <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-      <Platforms>x64;x86</Platforms>
-      <TargetFrameworks>net10.0-windows</TargetFrameworks>
-   </PropertyGroup>
 
    <PropertyGroup Condition="'$(TargetFramework)' != ''">
       <TfmName>$(TargetFramework.Replace('-windows', ''))</TfmName>
@@ -36,19 +34,21 @@
    </PropertyGroup>
 
    <ItemGroup>
-    <Content Include="Res\Windows 64x64.ico" />
+    <Content Include="Res\OSI.ico" />
   </ItemGroup>
 
   <ItemGroup>
     <Import Include="System.Data" />
     <Import Include="System.Drawing" />
     <Import Include="System.Windows.Forms" />
+    <Import Include="SharedCommon" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\modWindows\modWindows.vbproj" />
      <ProjectReference Include="..\modHardware\modHardware.vbproj" />
      <ProjectReference Include="..\SharedInterfaces\SharedInterfaces.vbproj" />
+     <ProjectReference Include="..\SharedCommon\SharedCommon.vbproj" />
   </ItemGroup>
 
    <ItemGroup>
