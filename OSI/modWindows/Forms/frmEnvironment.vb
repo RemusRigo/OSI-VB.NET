@@ -1,9 +1,9 @@
 ﻿'--------------------------------------------------------------------------------------------------
-' Win32_Environment class
-' https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-environment
-'
+' OSI: modWindows: frmEnvironment
 '    © Remus Rigo
-'       v1.0.20260818
+'       v1.1.20261201
+'
+' Win32_Environment: https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-environment
 '--------------------------------------------------------------------------------------------------
 
 Imports System.ComponentModel
@@ -69,6 +69,7 @@ Public Class frmEnvironment
 
    ' Update ListView when background work is completed
    Private Sub BackgroundWorker_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs)
+      If sender IsNot currentWorker Then Return   ' an older scan, replaced when another pill was clicked
       lvEnv.LoadComplete()
       If e.Error IsNot Nothing Then
          MessageBox.Show("Error: " & e.Error.Message, "BackgroundWorker Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -106,11 +107,15 @@ Public Class frmEnvironment
    ' BackgroundScan (filter = one user's variables, Nothing = all)
    Private currentFilter As InstanceFilter
 
+   ' the newest scan; events from older ones are ignored (see the handlers above)
+   Private currentWorker As System.ComponentModel.BackgroundWorker
+
    Private Sub BackgroundScan(Optional filter As InstanceFilter = Nothing)
       currentFilter = filter
       lvEnv.Clear()
 
       Dim backgroundWorker As New System.ComponentModel.BackgroundWorker()
+      currentWorker = backgroundWorker
       AddHandler backgroundWorker.DoWork, AddressOf BackgroundWorker_DoWork
       AddHandler backgroundWorker.RunWorkerCompleted, AddressOf BackgroundWorker_RunWorkerCompleted
       backgroundWorker.RunWorkerAsync(filter)

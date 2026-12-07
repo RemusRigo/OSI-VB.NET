@@ -15,14 +15,17 @@ Public Module CommonWMI
 
    '-----------------------------------------------------------------------------------------------
    ' GetWmiScope
-   ''' <summary>WMI scope for the local computer, or for the remote one when host and user are set.</summary>
+   ''' <summary>WMI scope for the local computer, or for the remote one when a host is set (with the given user, or the logged-on user).</summary>
    Public Function GetWmiScope(remoteHost As String, remoteUser As String, remotePass As String) As ManagementScope
       Dim myConnection As New ConnectionOptions()
       Dim scopePath As String
 
-      If (remoteHost <> "" And remoteUser <> "") Then
-         myConnection.Username = remoteUser
-         myConnection.Password = remotePass
+      If Not String.IsNullOrEmpty(remoteHost) Then
+         ' remote: explicit credentials if given, otherwise the logged-on user's
+         If Not String.IsNullOrEmpty(remoteUser) Then
+            myConnection.Username = remoteUser
+            myConnection.Password = remotePass
+         End If
          myConnection.Impersonation = ImpersonationLevel.Impersonate
          myConnection.Authentication = AuthenticationLevel.PacketPrivacy
          scopePath = $"\\{remoteHost}\root\cimv2"
@@ -92,20 +95,6 @@ Public Module CommonWMI
       Public Property Label As String
       Public Property Value As String
       Public Property ImageIndex As Integer = -1
-   End Class
-
-   Public Enum ProgressKind
-      SetMax
-      SetValue
-      AppendItem
-   End Enum
-
-   Public Class ProgressInfo
-      Public Property Kind As ProgressKind
-      Public Property Max As Integer
-      Public Property Value As Integer
-      Public Property ImageIndex As Integer
-      Public Property Item As ProcListItem
    End Class
 
 

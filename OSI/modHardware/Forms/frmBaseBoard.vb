@@ -1,9 +1,9 @@
 ﻿'--------------------------------------------------------------------------------------------------
-' Win32_BaseBoard
-' https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-baseboard
-'
+' OSI: modHardware: frmBaseBoard
 '    © Remus Rigo
-'       v1.0.20260810
+'       v1.1.20261201
+'
+' Win32_BaseBoard: https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-baseboard
 '--------------------------------------------------------------------------------------------------
 
 Imports SharedInterfaces
@@ -37,281 +37,243 @@ Public Class frmBaseBoard
          Dim myQuery As New ObjectQuery("SELECT * FROM Win32_BaseBoard" & WqlWhere("Tag", filter?.Key))
          Dim searcher As New ManagementObjectSearcher(scope, myQuery)
          Dim cnt As Integer = 0
-         Dim crtAction As Integer = 1
          Dim objItems = searcher.Get()
-         Dim objCounter As Integer = objItems.Count
-         Dim propsPerObj As Integer = 0
-
-         If objCounter > 0 Then
-            propsPerObj = objItems.Cast(Of ManagementObject)().First().Properties.Cast(Of PropertyData)().Count(Function(p) p.Name <> "Class" AndAlso p.Name <> "Path")
-         End If
-
-         Dim totalProps As Integer = propsPerObj * objCounter
-         worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetMax, .Max = totalProps})
 
          For Each obj As ManagementObject In objItems
             cnt += 1
             Dim groupName As String = If(filter IsNot Nothing, filter.Caption, "BaseBoard #" & cnt)
 
             ' Info --------------------------------------------------------------------------------
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-               .Group = groupName, .Label = "Info", .Value = ""}})
+            worker.ReportProgress(0, New ProcListItem With {
+               .Group = groupName, .Label = "Info", .Value = ""})
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Name") Then
                If (obj("Name") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Name", .Value = obj("Name").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Name", .Value = obj("Name").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Caption") Then
                If (obj("Caption") IsNot Nothing) And (obj("Caption") <> obj("Name")) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Caption", .Value = obj("Caption").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Caption", .Value = obj("Caption").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Description") Then
                If (obj("Description") IsNot Nothing) And (obj("Description") <> obj("Name")) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Description", .Value = obj("Description").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Description", .Value = obj("Description").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Manufacturer") Then
                If (obj("Manufacturer") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Manufacturer", .Value = obj("Manufacturer").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Manufacturer", .Value = obj("Manufacturer").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Product") Then
                If (obj("Product") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Product", .Value = obj("Product").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Product", .Value = obj("Product").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Model") Then
                If (obj("Model") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Model", .Value = obj("Model").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Model", .Value = obj("Model").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Version") Then
                If (obj("Version") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Version", .Value = obj("Version").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Version", .Value = obj("Version").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Tag") Then
                If (obj("Tag") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Tag", .Value = obj("Tag").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Tag", .Value = obj("Tag").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             'Specifications ----------------------------------------------------------------------
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-               .Group = groupName, .Label = "Specifications", .Value = ""}})
+            worker.ReportProgress(0, New ProcListItem With {
+               .Group = groupName, .Label = "Specifications", .Value = ""})
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "HostingBoard") Then
                If (obj("HostingBoard") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
+                  worker.ReportProgress(0, New ProcListItem With {
                      .Group = groupName, .Label = "Hosting Board",
-                     .Value = If(obj("HostingBoard"), "is motherboard", "is card in a slot/chassis"), .ImageIndex = 0}})
+                     .Value = If(obj("HostingBoard"), "is motherboard", "is card in a slot/chassis"), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "HotSwappable") Then
                If (obj("HotSwappable") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
+                  worker.ReportProgress(0, New ProcListItem With {
                      .Group = groupName, .Label = "Hot Swappable",
-                     .Value = "Package " & If(obj("HotSwappable"), "can", "can't") & " be hot-swapped", .ImageIndex = 0}})
+                     .Value = "Package " & If(obj("HotSwappable"), "can", "can't") & " be hot-swapped", .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Removable") Then
                If (obj("Removable") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
+                  worker.ReportProgress(0, New ProcListItem With {
                      .Group = groupName, .Label = "Removable",
-                     .Value = "Package " & If(obj("Removable"), "is removable", "is not removable"), .ImageIndex = 0}})
+                     .Value = "Package " & If(obj("Removable"), "is removable", "is not removable"), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Replaceable") Then
                If (obj("Replaceable") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
+                  worker.ReportProgress(0, New ProcListItem With {
                      .Group = groupName, .Label = "Replaceable",
-                     .Value = If(obj("Replaceable"), "Package is replaceable", "Package is not replaceable"), .ImageIndex = 0}})
+                     .Value = If(obj("Replaceable"), "Package is replaceable", "Package is not replaceable"), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             'Config Options - ---------------------------------------------------------------------
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-               .Group = groupName, .Label = "Config Options", .Value = ""}})
+            worker.ReportProgress(0, New ProcListItem With {
+               .Group = groupName, .Label = "Config Options", .Value = ""})
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "ConfigOptions") Then
                If (obj("ConfigOptions") IsNot Nothing) Then
                   Dim cfgOptions As String() = TryCast(obj("ConfigOptions"), String())
                   If cfgOptions IsNot Nothing AndAlso cfgOptions.Length > 0 Then
                      For Each opt As String In cfgOptions
-                        worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                           .Group = groupName, .Label = "", .Value = opt, .ImageIndex = 0}})
+                        worker.ReportProgress(0, New ProcListItem With {
+                           .Group = groupName, .Label = "", .Value = opt, .ImageIndex = 0})
                      Next
                   Else
-                     worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                        .Group = groupName, .Label = "(empty/null)", .Value = "", .ImageIndex = 0}})
+                     worker.ReportProgress(0, New ProcListItem With {
+                        .Group = groupName, .Label = "(empty/null)", .Value = "", .ImageIndex = 0})
                   End If
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             'Size --------------------------------------------------------------------------------
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-               .Group = groupName, .Label = "Size", .Value = ""}})
+            worker.ReportProgress(0, New ProcListItem With {
+               .Group = groupName, .Label = "Size", .Value = ""})
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Height") Then
                If (obj("Height") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Height", .Value = obj("Height").ToString() & " inches", .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Height", .Value = obj("Height").ToString() & " inches", .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Width") Then
                If (obj("Width") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Width", .Value = obj("Width").ToString() & " inches", .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Width", .Value = obj("Width").ToString() & " inches", .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Depth") Then
                If (obj("Depth") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Depth", .Value = obj("Depth").ToString() & " inches", .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Depth", .Value = obj("Depth").ToString() & " inches", .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Weight") Then
                If (obj("Weight") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Weight", .Value = obj("Weight").ToString() & " lbs", .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Weight", .Value = obj("Weight").ToString() & " lbs", .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             'Other -------------------------------------------------------------------------------
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-               .Group = groupName, .Label = "Other", .Value = ""}})
+            worker.ReportProgress(0, New ProcListItem With {
+               .Group = groupName, .Label = "Other", .Value = ""})
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "InstallDate") Then
                If (obj("InstallDate") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Install Date", .Value = obj("InstallDate").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Install Date", .Value = obj("InstallDate").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "OtherIdentifyingInfo") Then
                If (obj("OtherIdentifyingInfo") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Other Identifying Info", .Value = obj("OtherIdentifyingInfo").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Other Identifying Info", .Value = obj("OtherIdentifyingInfo").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "PartNumber") Then
                If (obj("PartNumber") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Part Number", .Value = obj("PartNumber").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Part Number", .Value = obj("PartNumber").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "PoweredOn") Then
                If (obj("PoweredOn") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Powered On", .Value = obj("PoweredOn").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Powered On", .Value = obj("PoweredOn").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "SpecialRequirements") Then
                If (obj("SpecialRequirements") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Special Requirements", .Value = obj("SpecialRequirements").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Special Requirements", .Value = obj("SpecialRequirements").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "RequirementsDescription") Then
                If (obj("RequirementsDescription") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Requirements Description", .Value = obj("RequirementsDescription").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Requirements Description", .Value = obj("RequirementsDescription").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "RequiresDaughterBoard") Then
                If (obj("RequiresDaughterBoard") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Requires Daughter Board", .Value = obj("RequiresDaughterBoard").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Requires Daughter Board", .Value = obj("RequiresDaughterBoard").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "SerialNumber") Then
                If (obj("SerialNumber") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Serial Number", .Value = obj("SerialNumber").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Serial Number", .Value = obj("SerialNumber").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "SKU") Then
                If (obj("SKU") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "SKU", .Value = obj("SKU").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "SKU", .Value = obj("SKU").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "SlotLayout") Then
                If (obj("SlotLayout") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Slot Layout", .Value = obj("SlotLayout").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Slot Layout", .Value = obj("SlotLayout").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Status") Then
                If (obj("Status") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Status", .Value = obj("Status").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Status", .Value = obj("Status").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             'Excluded ----------------------------------------------------------------------------
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1 ' CreationClassName
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1 ' SystemCreationClassName
+            ' CreationClassName
+            ' SystemCreationClassName
 
          Next
       Catch ex As Exception
@@ -322,6 +284,7 @@ Public Class frmBaseBoard
    '-----------------------------------------------------------------------------------------------
    ' BackgroundWorker: RunWorkerCompleted (Update ListView when background work is completed)
    Private Sub BackgroundWorker_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs)
+      If sender IsNot currentWorker Then Return   ' an older scan, replaced when another pill was clicked
       lvBaseBoard.LoadComplete()
       If e.Error IsNot Nothing Then
          MessageBox.Show("Error: " & e.Error.Message, "BackgroundWorker Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -338,15 +301,8 @@ Public Class frmBaseBoard
    '-----------------------------------------------------------------------------------------------
    ' BackgroundWorker: ProgressChanged (Runs on the UI thread automatically)
    Private Sub BackgroundWorker_ProgressChanged(sender As Object, e As ProgressChangedEventArgs)
-      Dim info As ProgressInfo = CType(e.UserState, ProgressInfo)
-      Select Case info.Kind
-         Case ProgressKind.SetMax
-            MainForm?.SetProgressMax(info.Max)
-         Case ProgressKind.SetValue
-            MainForm?.SetProgressValue(info.Value)
-         Case ProgressKind.AppendItem
-            AppendLiveItem(info.Item)
-      End Select
+      If sender IsNot currentWorker Then Return   ' an older scan, replaced when another pill was clicked
+      AppendLiveItem(TryCast(e.UserState, ProcListItem))
    End Sub
 
    '-----------------------------------------------------------------------------------------------
@@ -359,15 +315,18 @@ Public Class frmBaseBoard
 
    '-----------------------------------------------------------------------------------------------
    ' BackgroundScan
+   ' the newest scan; events from older ones are ignored (see the handlers above)
+   Private currentWorker As System.ComponentModel.BackgroundWorker
+
    Private Sub BackgroundScan(Optional filter As InstanceFilter = Nothing)
       lvBaseBoard.Clear()
 
       Dim backgroundWorker As New BackgroundWorker()
+      currentWorker = backgroundWorker
       backgroundWorker.WorkerReportsProgress = True
       AddHandler backgroundWorker.DoWork, AddressOf BackgroundWorker_DoWork
       AddHandler backgroundWorker.ProgressChanged, AddressOf BackgroundWorker_ProgressChanged
       AddHandler backgroundWorker.RunWorkerCompleted, AddressOf BackgroundWorker_RunWorkerCompleted
-      MainForm?.ResetProgress()
       backgroundWorker.RunWorkerAsync(filter)
    End Sub
 

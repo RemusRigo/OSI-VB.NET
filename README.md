@@ -53,6 +53,11 @@ See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation a
 
 ## Roadmap
 
+* 2026-12-02: Mod: Instead of showing totan nnnumber of items, show loading time
+* 2026-12-02: Fix: typo's
+* 2026-12-02: Fix: remove all remains of the progress bar that counted every item loaded
+* 2026-12-02: Fix: Memory: show capacity in dynamic size
+* 2026-12-02: Mod: Main icon (make same style as UI)
 * 2026-12-01: Add: Implement new UI instead of Themes (different colors)
 * 2026-12-01: Add: Themes (different colors)
 * 2026-12-01: Mod: Change standard display form (frmMemory as ref to update all other forms)

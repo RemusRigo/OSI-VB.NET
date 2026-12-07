@@ -47,6 +47,8 @@ Public Class InfoView
    Private selectedRow As Row
    Private _filter As String = ""
    Private _loading As Boolean = True
+   Private ReadOnly loadWatch As Stopwatch = Stopwatch.StartNew()   ' runs from creation (or a reload) to LoadComplete
+   Private _loadTime As TimeSpan?
 
    Private ReadOnly layoutTimer As New Timer With {.Interval = 15}
    Private ReadOnly toastTimer As New Timer With {.Interval = 1300}
@@ -123,6 +125,9 @@ Public Class InfoView
       shownRows.Clear()
       hoverRow = Nothing
       selectedRow = Nothing
+      ' a reload (e.g. a device pill) restarts the clock; the first load keeps the one started at creation
+      If Not _loading Then loadWatch.Restart()
+      _loadTime = Nothing
       _loading = True
       AutoScrollPosition = Point.Empty
       DoLayout()
@@ -154,9 +159,21 @@ Public Class InfoView
    ''' <summary>Call when the page has finished loading (ends the placeholder, shows "no data" if empty).</summary>
    Public Sub LoadComplete()
       If IsDisposed Then Return
+      If _loading Then
+         loadWatch.Stop()
+         _loadTime = loadWatch.Elapsed
+      End If
       _loading = False
       ScheduleLayout()
    End Sub
+
+   ''' <summary>How long the last load took (Nothing while loading).</summary>
+   <Browsable(False), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>
+   Public ReadOnly Property LoadTime As TimeSpan?
+      Get
+         Return _loadTime
+      End Get
+   End Property
 
    ''' <summary>Shows only rows whose label or value contains this text (cards whose title matches show all rows).</summary>
    <Browsable(False), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)>

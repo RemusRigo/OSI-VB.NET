@@ -1,9 +1,9 @@
 ﻿'--------------------------------------------------------------------------------------------------
-' Win32_UserAccount class
-' https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-useraccount
-'
+' OSI: modWindows: frmUserAccount
 '    © Remus Rigo
-'       v1.0.20260818
+'       v1.1.20261201
+'
+' Win32_UserAccount: https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-useraccount
 '--------------------------------------------------------------------------------------------------
 
 Imports System.ComponentModel
@@ -37,45 +37,30 @@ Public Class frmUserAccount
          Dim myQuery As New ObjectQuery("SELECT * FROM Win32_UserAccount" & WqlWhere("SID", filter?.Key))
          Dim searcher As New ManagementObjectSearcher(scope, myQuery)
          Dim cnt As Integer = 0
-         Dim crtAction As Integer = 1
-         Dim objItems = searcher.Get()
-         Dim objCounter As Integer = objItems.Count
-         Dim propsPerObj As Integer = 0
-
-         If objCounter > 0 Then
-            propsPerObj = objItems.Cast(Of ManagementObject)().First().Properties.Cast(Of PropertyData)().Count(Function(p) p.Name <> "Class" AndAlso p.Name <> "Path")
-         End If
-
-         Dim totalProps As Integer = propsPerObj * objCounter
-         worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetMax, .Max = totalProps})
-
          For Each obj As ManagementObject In searcher.Get()
             cnt += 1
             Dim groupName As String = If(filter IsNot Nothing, filter.Caption, If(obj("Name")?.ToString(), "User #" & cnt))
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Name") Then
                If (obj("Name") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Name", .Value = obj("Name").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Name", .Value = obj("Name").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Caption") Then
                If (obj("Caption") IsNot Nothing) And (obj("Caption") <> obj("Name")) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Caption", .Value = obj("Caption").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Caption", .Value = obj("Caption").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Description") Then
                If (obj("Description") IsNot Nothing) And (obj("Description") <> obj("Name")) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Description", .Value = obj("Description").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Description", .Value = obj("Description").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "FullName") Then
                If (obj("FullName") IsNot Nothing) Then
@@ -83,27 +68,24 @@ Public Class frmUserAccount
                   If tmp Is Nothing OrElse tmp = "" Then
                      tmp = "n/a"
                   End If
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Full Name", .Value = tmp, .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Full Name", .Value = tmp, .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Domain") Then
                If (obj("Domain") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Domain", .Value = obj("Domain").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Domain", .Value = obj("Domain").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Status") Then
                If (obj("Status") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Status", .Value = obj("Status").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Status", .Value = obj("Status").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "AccountType") Then
                If (obj("AccountType") IsNot Nothing) Then
@@ -116,75 +98,66 @@ Public Class frmUserAccount
                      Case 8192 : tmp = "Server trust account"
                      Case Else : tmp = "not defined"
                   End Select
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Account Type", .Value = tmp, .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Account Type", .Value = tmp, .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "LocalAccount") Then
                If (obj("LocalAccount") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Local Account", .Value = obj("LocalAccount").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Local Account", .Value = obj("LocalAccount").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Disabled") Then
                If (obj("Disabled") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Disabled", .Value = obj("Disabled").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Disabled", .Value = obj("Disabled").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "Lockout") Then
                If (obj("Lockout") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Lockout", .Value = obj("Lockout").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Lockout", .Value = obj("Lockout").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "PasswordChangeable") Then
                If (obj("PasswordChangeable") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Password Changeable", .Value = obj("PasswordChangeable").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Password Changeable", .Value = obj("PasswordChangeable").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "PasswordExpires") Then
                If (obj("PasswordExpires") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Password Expires", .Value = obj("PasswordExpires").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Password Expires", .Value = obj("PasswordExpires").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "PasswordRequired") Then
                If (obj("PasswordRequired") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Password Required", .Value = obj("PasswordRequired").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Password Required", .Value = obj("PasswordRequired").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "InstallDate") Then
                If (obj("InstallDate") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "Install Date", .Value = obj("InstallDate").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "Install Date", .Value = obj("InstallDate").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "SID") Then
                If (obj("SID") IsNot Nothing) Then
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "SID", .Value = obj("SID").ToString(), .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "SID", .Value = obj("SID").ToString(), .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
             If obj.Properties.Cast(Of PropertyData)().Any(Function(p) p.Name = "SIDType") Then
                If (obj("SIDType") IsNot Nothing) Then
@@ -201,11 +174,10 @@ Public Class frmUserAccount
                      Case 9 : tmp = "Computer"
                      Case Else : tmp = "not defined"
                   End Select
-                  worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.AppendItem, .Item = New ProcListItem With {
-                     .Group = groupName, .Label = "SID Type", .Value = tmp, .ImageIndex = 0}})
+                  worker.ReportProgress(0, New ProcListItem With {
+                     .Group = groupName, .Label = "SID Type", .Value = tmp, .ImageIndex = 0})
                End If
             End If
-            worker.ReportProgress(0, New ProgressInfo With {.Kind = ProgressKind.SetValue, .Value = crtAction}) : crtAction += 1
 
          Next
       Catch ex As Exception
@@ -216,6 +188,7 @@ Public Class frmUserAccount
    '-----------------------------------------------------------------------------------------------
    ' BackgroundWorker: RunWorkerCompleted (Update ListView when background work is completed)
    Private Sub BackgroundWorker_RunWorkerCompleted(sender As Object, e As RunWorkerCompletedEventArgs)
+      If sender IsNot currentWorker Then Return   ' an older scan, replaced when another pill was clicked
       lvUsers.LoadComplete()
       If e.Error IsNot Nothing Then
          MessageBox.Show("Error: " & e.Error.Message, "BackgroundWorker Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -232,15 +205,8 @@ Public Class frmUserAccount
    '-----------------------------------------------------------------------------------------------
    ' BackgroundWorker: ProgressChanged (Runs on the UI thread automatically)
    Private Sub BackgroundWorker_ProgressChanged(sender As Object, e As ProgressChangedEventArgs)
-      Dim info As ProgressInfo = CType(e.UserState, ProgressInfo)
-      Select Case info.Kind
-         Case ProgressKind.SetMax
-            MainForm?.SetProgressMax(info.Max)
-         Case ProgressKind.SetValue
-            MainForm?.SetProgressValue(info.Value)
-         Case ProgressKind.AppendItem
-            AppendLiveItem(info.Item)
-      End Select
+      If sender IsNot currentWorker Then Return   ' an older scan, replaced when another pill was clicked
+      AppendLiveItem(TryCast(e.UserState, ProcListItem))
    End Sub
 
    '-----------------------------------------------------------------------------------------------
@@ -253,15 +219,18 @@ Public Class frmUserAccount
 
    '-----------------------------------------------------------------------------------------------
    ' BackgroundScan
+   ' the newest scan; events from older ones are ignored (see the handlers above)
+   Private currentWorker As System.ComponentModel.BackgroundWorker
+
    Private Sub BackgroundScan(Optional filter As InstanceFilter = Nothing)
       lvUsers.Clear()
 
       Dim backgroundWorker As New BackgroundWorker()
+      currentWorker = backgroundWorker
       backgroundWorker.WorkerReportsProgress = True
       AddHandler backgroundWorker.DoWork, AddressOf BackgroundWorker_DoWork
       AddHandler backgroundWorker.ProgressChanged, AddressOf BackgroundWorker_ProgressChanged
       AddHandler backgroundWorker.RunWorkerCompleted, AddressOf BackgroundWorker_RunWorkerCompleted
-      MainForm?.ResetProgress()
       backgroundWorker.RunWorkerAsync(filter)
    End Sub
 

@@ -1,30 +1,17 @@
-﻿Imports modWindows, modHardware, SharedInterfaces
+﻿'--------------------------------------------------------------------------------------------------
+' OSI: frmOSI
+'    © Remus Rigo
+'       v2.0.20261202
+'--------------------------------------------------------------------------------------------------
 
-'--------------------------------------------------------------------------------------------------
-' frmOSI: main window
-'    Sidebar (brand, search, navigation, host + theme switch) on the left; on the right a header
-'    (page title, WMI class + host, property filter, copy, refresh), a thin progress line and the
-'    page itself (a module form embedded in pnlContent).
-'
-'    Keys: Ctrl+K search the sidebar, Ctrl+F filter the page, F5 refresh.
-'--------------------------------------------------------------------------------------------------
+Imports modWindows, modHardware, SharedInterfaces
+
 Public Class frmOSI
    '-----------------------------------------------------------------------------------------------
    Implements IMainForm
 
    Public Sub SetTitle(text As String) Implements IMainForm.SetTitle
       Me.Text = text
-   End Sub
-
-   ' Progress: not shown. While a page loads its InfoView shows placeholder cards and
-   ' "Collecting information…", so the pages' progress calls are accepted and ignored.
-   Public Sub ResetProgress() Implements IMainForm.ResetProgress
-   End Sub
-
-   Public Sub SetProgressMax(value As Integer) Implements IMainForm.SetProgressMax
-   End Sub
-
-   Public Sub SetProgressValue(value As Integer) Implements IMainForm.SetProgressValue
    End Sub
 
    '-----------------------------------------------------------------------------------------------
@@ -34,9 +21,9 @@ Public Class frmOSI
    Private remoteUser As String = ""
    Private remotePass As String = ""
 
-   Private Function AppHasCommandLineArgs() As Boolean
-      Return My.Application.CommandLineArgs.Count > 0
-   End Function
+   'Private Function AppHasCommandLineArgs() As Boolean
+   '   Return My.Application.CommandLineArgs.Count > 0
+   'End Function
 
    Private Sub ParseCommandLineArgs()
       For Each arg As String In My.Application.CommandLineArgs
@@ -50,13 +37,19 @@ Public Class frmOSI
                Select Case key
                   Case "host"
                      remoteHost = value
+#If DEBUG Then
                      MessageBox.Show("host" & remoteHost)
+#End If
                   Case "user"
                      remoteUser = value
+#If DEBUG Then
                      MessageBox.Show("user" & remoteUser)
+#End If
                   Case "pass"
                      remotePass = value
+#If DEBUG Then
                      MessageBox.Show("pass" & remotePass)
+#End If
                   Case Else
                      ' Unknown switch - ignore or log
                End Select
@@ -289,13 +282,12 @@ Public Class frmOSI
 
       TextRenderer.DrawText(g, LastPathSegment(currentPath), Theme.DisplayFont(18), New Rectangle(28, 14, right - 28, 38), p.Text, Theme.TextLine)
 
-      ' subtitle: WMI class · host · property count
+      ' subtitle: WMI class · host · load time
       Dim host As String = If(isRemote AndAlso remoteHost <> "", remoteHost, Environment.MachineName)
       Dim parts As New List(Of String) From {currentSource, host}
-      If pageView IsNot Nothing AndAlso pageView.RowCount > 0 Then
-         parts.Add(If(pageView.ShownRowCount = pageView.RowCount,
-                      pageView.RowCount & " properties",
-                      pageView.ShownRowCount & " of " & pageView.RowCount & " properties"))
+      If pageView IsNot Nothing Then
+         Dim t As TimeSpan? = pageView.LoadTime
+         parts.Add(If(t.HasValue, $"loaded in {t.Value.TotalSeconds:0.00} seconds", "loading…"))
       End If
       TextRenderer.DrawText(g, String.Join("  ·  ", parts), Theme.UiFont(9), New Rectangle(29, 50, right - 29, 20), p.TextDim, Theme.TextLine)
    End Sub
@@ -349,15 +341,12 @@ Public Class frmOSI
    '-----------------------------------------------------------------------------------------------
 
    Private Sub frmMain_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-      If AppHasCommandLineArgs() Then
-         isRemote = True
-         ParseCommandLineArgs()
-      Else
-         isRemote = False
-      End If
+      Me.Text = "OSI v2.0.20261202"
+      ParseCommandLineArgs()
+      isRemote = remoteHost <> ""
 
-      ' resize
-      Me.Width = Screen.PrimaryScreen.WorkingArea.Width * 0.75 ' 75%
+      ' resize to 75% of the screen and center
+      Me.Width = Screen.PrimaryScreen.WorkingArea.Width * 0.75
       Me.Height = Screen.PrimaryScreen.WorkingArea.Height * 0.75
       ' recenter
       Me.StartPosition = FormStartPosition.Manual

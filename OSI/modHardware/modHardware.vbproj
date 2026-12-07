@@ -59,12 +59,4 @@
      </Compile>
    </ItemGroup>
 
-   <ItemGroup>
-     <EmbeddedResource Update="My Project\Resources.resx">
-       <CustomToolNamespace>My.Resources</CustomToolNamespace>
-       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
-       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
-     </EmbeddedResource>
-   </ItemGroup>
-
 </Project>
