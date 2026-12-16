@@ -3,14 +3,14 @@ OSI: OS Information, a Windows operating system and hardware information tool
 
 
 
-## Author
+## 👤 Author
 
 * [@remusrigo](https://github.com/RemusRigo)
 * [@remusrigo](https://sourceforge.net/u/remusrigo/profile)
 
 
 
-## Features
+## ✨ Features
 
 * Display information (read with WMI):
   * Operating System: version, codename, release date, end of support
@@ -31,27 +31,29 @@ OSI: OS Information, a Windows operating system and hardware information tool
 
 
 
-## User's Guide
+## ⚙️ User's Guide
 
 See the [User's Guide](Users%20Guide.md) for downloads, runtimes, installation and usage.
 
 
 
-## Statistics
+## 🛠️ Statistics
 
-![VB.NET](https://img.shields.io/badge/Language-VB.NET-blue)
+![Lang](https://img.shields.io/badge/Language-VB.NET-blue)
 <br>
 ![API](https://img.shields.io/badge/API-WMI-lightblue)
 <br>
+![Runtime](https://img.shields.io/badge/Runtime-.NET%2010.0-lightblue)
+<br>
 ![IDE](https://img.shields.io/badge/IDE-Visual%20Studio-purple)
 <br>
-![status](https://img.shields.io/badge/status-in%20progress-orange) 
+![status](https://img.shields.io/badge/status-in%20progress-orange)
 <br>
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/RemusRigo/OSI-VB.NET/total)
+![Downloads](https://img.shields.io/github/downloads/RemusRigo/OSI-VB.NET/total)
 
 
 
-## Roadmap
+## 🗺️ Roadmap
 
 * 2026-12-02: Mod: Instead of showing totan nnnumber of items, show loading time
 * 2026-12-02: Fix: typo's
